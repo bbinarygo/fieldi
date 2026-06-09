@@ -1,0 +1,83 @@
+{
+  "permutation_id": "full_name",
+  "baseline": "text",
+  
+  "categories": [
+    "personal_info",
+    "identification",
+    "kyc",                    // Know Your Customer
+    "legal_document",
+    "finance",
+    "health"
+  ],
+
+  "tags": [                   // optional but very useful
+    "pdpd",
+    "required_by_law",
+    "common",
+    "name"
+  ],
+
+  "title_vi": "Họ và tên đầy đủ",
+  "title_en": "Full name",
+
+  "metadata": {
+    "description_vi": "Họ + tên đệm + tên theo chuẩn Việt Nam",
+    "example": "Nguyễn ABC DEF",
+    "legal_notes": "PDPD: Dữ liệu cá nhân nhạy cảm"
+  },
+
+  "validation": {
+    "required": true,
+    "error_cases": {
+      "null_or_empty": "Không được để trống",
+      "contains_numbers": "Không được chứa số",
+      "contains_special_chars": "Không được chứa ký tự đặc biệt (!@#$%^&*...)",
+      "too_short": "Ít nhất {minLength} ký tự",
+      "too_long": "Tối đa {maxLength} ký tự"
+    },
+    "error_messages": {
+      "vi": {
+        "required": "Vui lòng nhập họ và tên",
+        "invalid_chars": "Chỉ được chứa chữ cái và khoảng trắng",
+        "too_short": "Họ và tên phải có ít nhất {minLength} ký tự"
+      },
+      "en": {
+        "required": "Please enter full name",
+        "invalid_chars": "Only letters and spaces allowed",
+        "too_short": "Full name must be at least {minLength} characters"
+      }
+    }
+  },
+
+  "preprocessing": {
+    "trim": true,
+    "remove_double_spaces": true,
+    "normalize_unicode": true,
+    "capitalize": "title_case"          // optional: "upper", "lower", "title_case"
+  },
+
+  "xlsform": {
+    "type": "text",
+    "name": "full_name",
+    "label::vi": "Họ và tên",
+    "hint::vi": "Nhập họ và tên đầy đủ",
+    "required": "yes",
+    "constraint": "regex(., '^[^0-9!@#$%^&*()_+={}\\[\\]:;\"\\'<>,.?/~`]+$') and length(.) >= {minLength} and length(.) <= {maxLength}",
+    "constraint_message::vi": "Chỉ được chứa chữ cái và khoảng trắng, tối thiểu {minLength} ký tự"
+  },
+
+  "recommended_calculation": {                    // Special logic (run after input)
+    "clean_name": "regex_replace(., '  +', ' ') | trim()"
+  },
+
+  "json_schema": {
+    "type": "string",
+    "minLength": 3,
+    "maxLength": 50,
+    "pattern": "^[^0-9!@#$%^&*()_+={}\\[\\]:;\"\\'<>,.?/~`]+$",
+    "vietnam_specific": {
+      "supports_diacritics": true
+    }
+  }
+}

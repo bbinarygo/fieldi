@@ -1,0 +1,41 @@
+{
+  "permutation_id": "gender_vn",
+  "baseline": "select_one",
+  "categories": [
+    "personal_info", 
+    "identification", 
+    "kyc", 
+    "legal_document", 
+    "finance", 
+    "health"
+  ],
+  "tags": [
+    "common"
+  ],
+  "title_vi": "Giới tính",
+  "title_en": "Gender",
+  "validation": {
+    "required": true,
+    "error_cases": { "null": "Vui lòng chọn giới tính" },
+    "error_messages": {
+      "vi": { "required": "Vui lòng chọn giới tính" },
+      "en": { "required": "Please select gender" }
+    }
+  },
+  "preprocessing": {},
+  "xlsform": {
+    "type": "select_one",
+    "name": "gender",
+    "label::vi": "Giới tính",
+    "required": "yes"
+  },
+  "choices": [
+    { "name": "Male", "label::vi": "Nam" },
+    { "name": "Female", "label::vi": "Nữ" },
+    { "name": "Other", "label::vi": "Khác" }
+  ],
+  "json_schema": {
+    "type": "string",
+    "enum": ["Male", "Female", "Other"]
+  }
+}
